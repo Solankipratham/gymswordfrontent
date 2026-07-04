@@ -1,0 +1,17 @@
+node_modules/
+.env
+.env.local
+backend/node_modules/
+frontend/node_modules/
+frontend/.env
+build/
+dist/
+*.log
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+uploads/
+
+# Local Netlify folder
+.netlify
