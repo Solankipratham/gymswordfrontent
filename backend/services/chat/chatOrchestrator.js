@@ -55,18 +55,12 @@ const handleChat = async ({ message, conversation, user }) => {
     orderLookup,
   });
 
- console.log("Prompt:", prompt);
-
 const reply = await generateReply({
   messages: prompt,
   fallback: () => buildFallbackReply(context),
 });
 
-console.log("Raw AI Reply:", reply);
-
 const finalReply = guardReply(reply, context);
-
-console.log("Final Reply:", finalReply);
 
 return {
   reply: finalReply,

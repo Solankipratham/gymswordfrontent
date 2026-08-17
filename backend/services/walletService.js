@@ -40,26 +40,41 @@ const creditWallet = async (userId, coins, description) => {
 };
 
 const debitWallet = async (userId, coins, description) => {
-  const { data: user } = await supabase
+  const { data: user, error: fetchErr } = await supabase
     .from('users')
     .select('wallet_coins')
     .eq('id', userId)
     .single();
 
-  if (!user || user.wallet_coins < coins) {
+  if (fetchErr || !user) {
+    throw new Error('User not found');
+  }
+
+  if ((user.wallet_coins || 0) < coins) {
     throw new Error('Insufficient wallet balance');
   }
 
   const newBalance = user.wallet_coins - coins;
 
-  await supabase.from('users').update({ wallet_coins: newBalance }).eq('id', userId);
+  const { error: updateErr } = await supabase
+    .from('users')
+    .update({ wallet_coins: newBalance })
+    .eq('id', userId);
 
-  await supabase.from('wallet_transactions').insert({
+  if (updateErr) {
+    throw new Error('Failed to debit wallet balance');
+  }
+
+  const { error: txErr } = await supabase.from('wallet_transactions').insert({
     user_id: userId,
     coins: -coins,
     transaction_type: 'debit',
     description,
   });
+
+  if (txErr) {
+    console.error('debitWallet transaction log error:', txErr.message);
+  }
 
   return newBalance;
 };

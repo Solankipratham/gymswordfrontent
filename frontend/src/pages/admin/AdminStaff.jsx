@@ -14,6 +14,10 @@ export default function AdminStaff() {
   useEffect(() => { load(); }, []);
 
   const changeRole = async (id, role) => {
+    if (currentUser && currentUser.id === id) {
+      toast.error("You cannot change your own role");
+      return;
+    }
     setChanging((p) => ({ ...p, [id]: true }));
     try {
       await api.patch(`/admin/staff/${id}/role`, { role });

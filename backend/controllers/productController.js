@@ -159,13 +159,21 @@ const updateProduct = async (req, res) => {
 // DELETE /api/products/:id (admin)
 const deleteProduct = async (req, res) => {
   try {
+    const productId = req.params.id;
+
+    // Remove from user-facing tables first (no foreign key needed)
+    await supabase.from('cart').delete().eq('product_id', productId);
+    await supabase.from('wishlist').delete().eq('product_id', productId);
+    await supabase.from('reviews').delete().eq('product_id', productId);
+
+    // Hard delete the product
     const { error } = await supabase
       .from('products')
-      .update({ is_active: false })
-      .eq('id', req.params.id);
+      .delete()
+      .eq('id', productId);
 
     if (error) return sendError(res, error.message);
-    return sendSuccess(res, {}, 'Product deleted');
+    return sendSuccess(res, {}, 'Product permanently deleted');
   } catch (err) {
     return sendError(res, err.message);
   }

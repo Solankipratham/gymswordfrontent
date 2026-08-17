@@ -152,7 +152,7 @@ export function AccountOrders() {
                   <div className="text-xs text-black/50 mt-1">{new Date(o.created_at).toLocaleString()}</div>
                   <div className="text-sm mt-2">{o.items.length} items · {o.status}</div>
                 </div>
-                <div className="font-display text-xl">${o.total.toFixed(2)}</div>
+                <div className="font-display text-xl">{formatPrice(o.total)}</div>
               </div>
             </NavLink>
           ))}
@@ -165,7 +165,7 @@ export function AccountOrders() {
 export function AccountAddresses() {
   const [list, setList] = useState([]);
   const [form, setForm] = useState({
-    full_name: "", phone: "", line1: "", line2: "", city: "", state: "", postal_code: "", country: "United States", is_default: false,
+    full_name: "", phone: "", address_line1: "", address_line2: "", city: "", state: "", pincode: "", country: "India", is_default: false,
   });
   const load = () => api.get("/auth/addresses").then(({ data }) => setList(data || []));
   useEffect(() => { load(); }, []);
@@ -173,7 +173,7 @@ export function AccountAddresses() {
     e.preventDefault();
     try {
       await api.post("/auth/addresses", form);
-      setForm({ ...form, full_name: "", line1: "", line2: "", city: "", state: "", postal_code: "" });
+      setForm({ ...form, full_name: "", address_line1: "", address_line2: "", city: "", state: "", pincode: "" });
       load();
       toast.success("Address saved");
     } catch { toast.error("Failed to save"); }
@@ -186,8 +186,8 @@ export function AccountAddresses() {
           <div key={a.id} className="border border-black/10 p-5 flex justify-between gap-4">
             <div className="text-sm">
               <div className="font-medium">{a.full_name} {a.is_default && <span className="text-overline text-black/50 ml-2">Default</span>}</div>
-              <div className="text-black/60 mt-1">{a.line1}{a.line2 ? `, ${a.line2}` : ""}, {a.city}, {a.state} {a.postal_code}</div>
-              <div className="text-black/60">{a.country} · {a.phone}</div>
+              <div className="text-black/60 mt-1">{a.address_line1}{a.address_line2 ? `, ${a.address_line2}` : ""}, {a.city}, {a.state} {a.pincode}</div>
+              <div className="text-black/60">{a.country} · {a.phone || a.mobile}</div>
             </div>
             <button onClick={async () => { await api.delete(`/auth/addresses/${a.id}`); load(); }} className="text-overline luxury-link self-start">Delete</button>
           </div>
@@ -197,11 +197,11 @@ export function AccountAddresses() {
         <div className="sm:col-span-2 text-overline">Add Address</div>
         <Field label="Full Name" value={form.full_name} onChange={(v) => setForm({ ...form, full_name: v })} required />
         <Field label="Phone" value={form.phone} onChange={(v) => setForm({ ...form, phone: v })} required />
-        <Field label="Address Line 1" value={form.line1} onChange={(v) => setForm({ ...form, line1: v })} className="sm:col-span-2" required />
-        <Field label="Address Line 2" value={form.line2} onChange={(v) => setForm({ ...form, line2: v })} className="sm:col-span-2" />
+        <Field label="Address Line 1" value={form.address_line1} onChange={(v) => setForm({ ...form, address_line1: v })} className="sm:col-span-2" required />
+        <Field label="Address Line 2" value={form.address_line2} onChange={(v) => setForm({ ...form, address_line2: v })} className="sm:col-span-2" />
         <Field label="City" value={form.city} onChange={(v) => setForm({ ...form, city: v })} required />
         <Field label="State" value={form.state} onChange={(v) => setForm({ ...form, state: v })} required />
-        <Field label="Postal Code" value={form.postal_code} onChange={(v) => setForm({ ...form, postal_code: v })} required />
+        <Field label="Pincode" value={form.pincode} onChange={(v) => setForm({ ...form, pincode: v })} required />
         <Field label="Country" value={form.country} onChange={(v) => setForm({ ...form, country: v })} required />
         <label className="sm:col-span-2 flex items-center gap-2 text-sm">
           <input type="checkbox" checked={form.is_default} onChange={(e) => setForm({ ...form, is_default: e.target.checked })} />

@@ -785,7 +785,7 @@ export default function BusinessDashboard() {
                   <Activity size={14} className="text-white/30" />
                 </div>
                 <div className="flex-1 min-w-0">
-                  <div className="text-sm text-white/80 truncate">{act.description || act.message || act.action || "-"}</div>
+                  <div className="text-sm text-white/80 truncate">{act.text || act.description || act.message || act.action || "-"}</div>
                   <div className="text-[10px] text-white/40 mt-1">
                     {act.created_at || act.timestamp || act.date || ""}
                   </div>

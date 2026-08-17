@@ -1,6 +1,9 @@
+import Layout from "@/components/Layout";
+
 export default function About() {
   return (
-    <div className="relative max-w-[1400px] mx-auto px-6 md:px-12 py-24 md:py-40">
+    <Layout>
+      <div className="relative max-w-[1400px] mx-auto px-6 md:px-12 py-24 md:py-40">
       <div className="grid lg:grid-cols-12 gap-12">
         <div className="lg:col-span-7 space-y-12">
           <div>
@@ -45,6 +48,7 @@ export default function About() {
           ))}
         </div>
       </div>
-    </div>
+      </div>
+    </Layout>
   );
 }

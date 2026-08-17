@@ -77,10 +77,7 @@ const response = await api.post("/chat", {
   conversation,
 });
 
-console.log("API Response:", response.data);
-
 const reply =
-  response?.data?.data?.reply ||
   response?.data?.reply ||
   response?.data?.message ||
   "Sorry, I couldn't generate a response.";

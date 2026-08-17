@@ -2,7 +2,6 @@ const { handleChat } = require('../services/chatbotService');
 const { sendSuccess, sendError } = require('../utils/helpers');
 
 const chat = async (req, res) => {
-  console.log("✅ CHAT CONTROLLER CALLED");
   try {
     const { message, conversation } = req.body;
     if (!message || typeof message !== 'string' || !message.trim()) {
@@ -16,10 +15,15 @@ const chat = async (req, res) => {
     });
 
     return sendSuccess(res, {
-      reply: result.reply,
-      conversation: result.conversation,
-      intent: result.intent,
-      data: result.data,
+      data: {
+        reply: result.reply,
+        conversation: result.conversation,
+        intent: result.intent,
+        products: result.data?.products || [],
+        categories: result.data?.categories || [],
+        order: result.data?.order || null,
+        authenticated: result.data?.authenticated || false,
+      },
     });
   } catch (err) {
     console.error('[chatController] Chat error:', err.message);

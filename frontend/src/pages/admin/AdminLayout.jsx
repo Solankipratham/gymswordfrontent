@@ -112,7 +112,7 @@ export default function AdminLayout() {
     window.scrollTo({ top: 0, behavior: "smooth" });
   }, [pathname]);
 
- 
+
 
   const sidebarW = sidebarCollapsed ? "w-16" : "w-64";
 

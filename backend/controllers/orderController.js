@@ -45,7 +45,9 @@ const placeOrder = async (req, res) => {
       walletDeduction = maxWalletUse;
     }
 
-    const total_amount = Math.max(0, subtotal - discount_amount - walletDeduction);
+    const shipping = subtotal > 4999 ? 0 : 499;
+    const tax = Math.max(0, (subtotal - discount_amount) * 0.18);
+    const total_amount = Math.max(0, subtotal - discount_amount - walletDeduction + shipping + tax);
 
     // Get address
     const { data: address } = await supabase
@@ -60,6 +62,9 @@ const placeOrder = async (req, res) => {
       .insert({
         user_id: req.user.id,
         total_amount,
+        subtotal,
+        shipping,
+        tax,
         status: 'pending',
         coupon_code: coupon_code || null,
         discount_amount: discount_amount + walletDeduction,
@@ -262,6 +267,7 @@ const getOrderById = async (req, res) => {
       order_number: `GS-${String(data.id).padStart(6, '0')}`,
       user_email: data.users?.email || '',
       created_at: data.created_at,
+      updated_at: data.updated_at,
       status: data.status,
       payment_method: data.payment_method,
       payment_status: data.payment_status,

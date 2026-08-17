@@ -60,7 +60,7 @@ export default function SearchModal({ open, onClose }) {
     setSearched(true);
     try {
       const { data } = await api.get("/products/search", { params: { q: term, limit: 10 } });
-      setResults(data?.data || []);
+      setResults(Array.isArray(data) ? data : data?.data || []);
     } catch {
       setResults([]);
     } finally {

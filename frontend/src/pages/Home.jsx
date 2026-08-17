@@ -9,9 +9,9 @@ import HeroSlider from "@/components/HeroSlider";
 import TopCollections from "@/components/TopCollections";
 import { useSite } from "@/context/SiteContext";
 
-const LOOKBOOK_1 = "/images/women.png";
-const LOOKBOOK_2 = "/images/men.png";
-const ABOUT_BG = "/images/about.png";
+const LOOKBOOK_1 = "https://res.cloudinary.com/de6pxtiom/image/upload/v1781685743/gymsword/cinvnxk0qzr3uyj5arzp.png";
+const LOOKBOOK_2 = "https://res.cloudinary.com/de6pxtiom/image/upload/v1781685735/gymsword/akinjqm2t4a7yla2la8e.png";
+const ABOUT_BG = "https://images.pexels.com/photos/17211446/pexels-photo-17211446.jpeg";
 
 export default function Home() {
   const { settings } = useSite();

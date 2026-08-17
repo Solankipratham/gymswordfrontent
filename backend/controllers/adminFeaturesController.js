@@ -10,7 +10,7 @@ const getBlogPosts = async (req, res) => {
   try {
     const { data } = await supabase.from('blog_posts').select('*').order('created_at', { ascending: false });
     sendSuccess(res, data || []);
-  } catch { sendError(res); }
+  } catch (err) { sendError(res, err.message); }
 };
 const createBlogPost = async (req, res) => {
   try {
@@ -24,7 +24,7 @@ const createBlogPost = async (req, res) => {
     }).select();
     if (error) return sendError(res, error.message);
     sendSuccess(res, data[0], 'Blog post created', 201);
-  } catch { sendError(res); }
+  } catch (err) { sendError(res, err.message); }
 };
 const updateBlogPost = async (req, res) => {
   try {
@@ -37,13 +37,13 @@ const updateBlogPost = async (req, res) => {
     const { data, error } = await supabase.from('blog_posts').update(updates).eq('id', req.params.id).select();
     if (error) return sendError(res, error.message);
     sendSuccess(res, data[0], 'Updated');
-  } catch { sendError(res); }
+  } catch (err) { sendError(res, err.message); }
 };
 const deleteBlogPost = async (req, res) => {
   try {
     await supabase.from('blog_posts').delete().eq('id', req.params.id);
     sendSuccess(res, {}, 'Deleted');
-  } catch { sendError(res); }
+  } catch (err) { sendError(res, err.message); }
 };
 
 // ─── FAQ ───────────────────────────────────────────────────────
@@ -51,7 +51,7 @@ const getFAQs = async (req, res) => {
   try {
     const { data } = await supabase.from('faqs').select('*').order('position').order('created_at');
     sendSuccess(res, data || []);
-  } catch { sendError(res); }
+  } catch (err) { sendError(res, err.message); }
 };
 const createFAQ = async (req, res) => {
   try {
@@ -60,7 +60,7 @@ const createFAQ = async (req, res) => {
     const { data, error } = await supabase.from('faqs').insert({ question, answer, category: category || 'General', position: position || 0 }).select();
     if (error) return sendError(res, error.message);
     sendSuccess(res, data[0], 'FAQ created', 201);
-  } catch { sendError(res); }
+  } catch (err) { sendError(res, err.message); }
 };
 const updateFAQ = async (req, res) => {
   try {
@@ -68,11 +68,11 @@ const updateFAQ = async (req, res) => {
     const { data, error } = await supabase.from('faqs').update({ question, answer, category, position, is_active, updated_at: new Date().toISOString() }).eq('id', req.params.id).select();
     if (error) return sendError(res, error.message);
     sendSuccess(res, data[0], 'Updated');
-  } catch { sendError(res); }
+  } catch (err) { sendError(res, err.message); }
 };
 const deleteFAQ = async (req, res) => {
   try { await supabase.from('faqs').delete().eq('id', req.params.id); sendSuccess(res, {}, 'Deleted'); }
-  catch { sendError(res); }
+  catch (err) { sendError(res, err.message); }
 };
 
 // ─── RETURN REQUESTS ──────────────────────────────────────────
@@ -85,7 +85,7 @@ const getReturnRequests = async (req, res) => {
     const { data, error, count } = await query.range(offset, offset + parseInt(limit) - 1);
     if (error) return sendError(res, error.message);
     sendSuccess(res, { data: data || [], pagination: { total: count, page: parseInt(page), limit: parseInt(limit) } });
-  } catch { sendError(res); }
+  } catch (err) { sendError(res, err.message); }
 };
 const updateReturnRequest = async (req, res) => {
   try {
@@ -94,7 +94,7 @@ const updateReturnRequest = async (req, res) => {
     const { data, error } = await supabase.from('return_requests').update({ status, admin_note, updated_at: new Date().toISOString() }).eq('id', req.params.id).select();
     if (error) return sendError(res, error.message);
     sendSuccess(res, data[0], `Return ${status}`);
-  } catch { sendError(res); }
+  } catch (err) { sendError(res, err.message); }
 };
 
 // ─── FLASH SALES ──────────────────────────────────────────────
@@ -102,7 +102,7 @@ const getFlashSales = async (req, res) => {
   try {
     const { data } = await supabase.from('flash_sales').select('*').order('created_at', { ascending: false });
     sendSuccess(res, data || []);
-  } catch { sendError(res); }
+  } catch (err) { sendError(res, err.message); }
 };
 const createFlashSale = async (req, res) => {
   try {
@@ -113,7 +113,7 @@ const createFlashSale = async (req, res) => {
     }).select();
     if (error) return sendError(res, error.message);
     sendSuccess(res, data[0], 'Flash sale created', 201);
-  } catch { sendError(res); }
+  } catch (err) { sendError(res, err.message); }
 };
 const updateFlashSale = async (req, res) => {
   try {
@@ -123,11 +123,11 @@ const updateFlashSale = async (req, res) => {
     }).eq('id', req.params.id).select();
     if (error) return sendError(res, error.message);
     sendSuccess(res, data[0], 'Updated');
-  } catch { sendError(res); }
+  } catch (err) { sendError(res, err.message); }
 };
 const deleteFlashSale = async (req, res) => {
   try { await supabase.from('flash_sales').delete().eq('id', req.params.id); sendSuccess(res, {}, 'Deleted'); }
-  catch { sendError(res); }
+  catch (err) { sendError(res, err.message); }
 };
 const getActiveFlashSales = async (req, res) => {
   try {
@@ -135,7 +135,7 @@ const getActiveFlashSales = async (req, res) => {
     const { data } = await supabase.from('flash_sales').select('*')
       .eq('is_active', true).lte('starts_at', now).gte('ends_at', now).order('created_at');
     sendSuccess(res, data || []);
-  } catch { sendError(res); }
+  } catch (err) { sendError(res, err.message); }
 };
 
 // ─── SUBSCRIBERS ──────────────────────────────────────────────
@@ -143,7 +143,7 @@ const getSubscribers = async (req, res) => {
   try {
     const { data } = await supabase.from('subscribers').select('*').order('created_at', { ascending: false });
     sendSuccess(res, data || []);
-  } catch { sendError(res); }
+  } catch (err) { sendError(res, err.message); }
 };
 const exportSubscribers = async (req, res) => {
   try {
@@ -152,7 +152,7 @@ const exportSubscribers = async (req, res) => {
     res.setHeader('Content-Type', 'text/csv');
     res.setHeader('Content-Disposition', 'attachment; filename=subscribers.csv');
     res.send(csv);
-  } catch { sendError(res); }
+  } catch (err) { sendError(res, err.message); }
 };
 
 // ─── EXPORT ────────────────────────────────────────────────────
@@ -182,7 +182,7 @@ const exportData = async (req, res) => {
     res.setHeader('Content-Type', 'text/csv');
     res.setHeader('Content-Disposition', `attachment; filename=${type}-${Date.now()}.csv`);
     res.send(csv);
-  } catch { sendError(res); }
+  } catch (err) { sendError(res, err.message); }
 };
 
 // ─── ADMIN STAFF ──────────────────────────────────────────────
@@ -190,7 +190,7 @@ const getAdminStaff = async (req, res) => {
   try {
     const { data } = await supabase.from('users').select('id, name, email, role, created_at, is_disabled').in('role', ['admin', 'super_admin']).order('created_at');
     sendSuccess(res, data || []);
-  } catch { sendError(res); }
+  } catch (err) { sendError(res, err.message); }
 };
 const updateStaffRole = async (req, res) => {
   try {
@@ -198,7 +198,7 @@ const updateStaffRole = async (req, res) => {
     if (!['admin', 'user', 'super_admin'].includes(role)) return sendError(res, 'Invalid role', 400);
     await supabase.from('users').update({ role }).eq('id', req.params.id);
     sendSuccess(res, {}, 'Role updated');
-  } catch { sendError(res); }
+  } catch (err) { sendError(res, err.message); }
 };
 
 module.exports = {

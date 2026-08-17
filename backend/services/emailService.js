@@ -399,6 +399,12 @@ async function sendOrderConfirmation(user, order, items, invoicePath) {
   });
 }
 
+const statusLabels = {
+  pending: 'Placed', confirmed: 'Confirmed', processing: 'Packed',
+  shipped: 'Shipped', out_for_delivery: 'Out For Delivery', delivered: 'Delivered',
+  cancelled: 'Cancelled', returned: 'Returned',
+};
+
 async function sendShippingStatus(user, order, status, items) {
   await sendMail({
     to: user.email,
@@ -408,12 +414,6 @@ async function sendShippingStatus(user, order, status, items) {
     type: `shipping_${status}`,
   });
 }
-
-const statusLabels = {
-  pending: 'Placed', confirmed: 'Confirmed', processing: 'Packed',
-  shipped: 'Shipped', out_for_delivery: 'Out For Delivery', delivered: 'Delivered',
-  cancelled: 'Cancelled', returned: 'Returned',
-};
 
 module.exports = {
   sendVerificationOTP,

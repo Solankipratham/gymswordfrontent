@@ -80,7 +80,7 @@ const HeroSlider = () => {
                   Shop Collection
                 </button>
 
-                <button onClick={() => navigate("/signup")} className="border border-black px-8 lg:px-12 py-4 rounded-full hover:bg-black hover:text-white transition">
+                <button onClick={() => navigate("/register")} className="border border-black px-8 lg:px-12 py-4 rounded-full hover:bg-black hover:text-white transition">
                   Join Us
                 </button>
               </div>

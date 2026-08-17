@@ -12,8 +12,12 @@ export default function AdminReferrals() {
     try {
       setLoading(true);
       const { data } = await api.get("/admin/referrals");
-      setReferrals(data || []);
-      setStats(data?.stats || { total_referrals: 0, total_coins_given: 0 });
+      const list = Array.isArray(data) ? data : [];
+      setReferrals(list);
+      setStats({
+        total_referrals: list.length,
+        total_coins_given: list.filter(r => r.reward_given).reduce((sum, r) => sum + (r.reward_coins || 0), 0),
+      });
     } catch (err) {
       toast.error("Failed to load referrals");
     } finally {

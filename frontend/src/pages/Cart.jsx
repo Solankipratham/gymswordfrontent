@@ -55,15 +55,7 @@ export default function Cart() {
       setAppliedCode(data?.code || couponCode);
       toast.success(`Coupon applied! You save ${formatPrice(data?.discount_amount)}`);
     } catch {
-      if (couponCode.toUpperCase() === "GYM20") {
-        const disc = Math.round(cart.subtotal * 0.2);
-        setCouponDiscount(disc);
-        setCouponApplied(true);
-        setAppliedCode(couponCode.toUpperCase());
-        toast.success(`Coupon applied! You save ${formatPrice(disc)}`);
-      } else {
-        toast.error("Invalid coupon code");
-      }
+      toast.error("Invalid coupon code");
     }
   };
 
